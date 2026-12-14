@@ -1099,10 +1099,10 @@ margin-right: 0; }
 </section>
 <section id="external-validity-1" class="slide level2">
 <h2>External Validity</h2>
-<p><span class="col1"><strong>Statistical validity</strong></span> is the validity of an analysis <span class="col2"><strong>outside its own context</strong></span>, telling us whether <span class="col2"><strong>findings can be generalized</strong></span> across situations, people, time, regions etc…</p>
+<p><span class="col1"><strong>External validity</strong></span> is the validity of an analysis <span class="col2"><strong>outside its own context</strong></span>, telling us whether <span class="col2"><strong>findings can be generalized</strong></span> across situations, people, time, regions etc…</p>
 <ul>
 <li>Analyses may yield insights that are highly specific to their circumstances</li>
-<li>There can be <span class="col2"><strong>trade-offs</strong></span> between external and other types of validity: A perfect analysis may control important factors tightly and a poor analysis limits what we learn at all</li>
+<li>There can be <span class="col2"><strong>trade-offs</strong></span> between external and other types of validity: A tightly controlled analysis may be very specific to its setting, while a broad but poorly controlled analysis may not teach us anything at all</li>
 </ul>
 <div title="Example">
 <div class="callout callout-note callout-titled callout-style-default">
@@ -1115,7 +1115,7 @@ margin-right: 0; }
 </div>
 <div class="callout-content">
 <p>Imagine we study cooperation using a lab experiment with students playing a public goods game. We tightly control the environment: same stakes, same instructions, no distractions. Result: we can confidently say “in this precise setting, people contribute 50% on average.”</p>
-<p>What we can we say about external validity?</p>
+<p>What can we say about external validity?</p>
 </div>
 </div>
 </div>
@@ -1124,7 +1124,7 @@ margin-right: 0; }
 <section id="threats-to-external-validity" class="slide level2">
 <h2>Threats to External Validity</h2>
 <ul>
-<li><span class="col1"><strong>Population</strong></span>: The individual selected in your sample should be representative of the population.</li>
+<li><span class="col1"><strong>Population</strong></span>: The individuals selected in your sample should be representative of the population.</li>
 </ul>
 <p><span class="col2">E.g.</span> Lab experiment on dictator game with WEIRD students</p>
 <ul>
@@ -1174,7 +1174,7 @@ margin-right: 0; }
 <p><strong>Example</strong></p>
 </div>
 <div class="callout-content">
-<p>The effects of studying on academic performance may also be (slightly) affected by:whether you eat breakfast, the type of breakfast, your diet, your social life, the incidence of an armed conflict abroad, a game being published,…</p>
+<p>The effects of studying on academic performance may also be (slightly) affected by: whether you eat breakfast, the type of breakfast, your diet, your social life, the incidence of an armed conflict abroad, a game being published,…</p>
 <p>Which one would be relevant?</p>
 </div>
 </div>
@@ -1249,20 +1249,20 @@ margin-right: 0; }
 <li>No <span class="col2"><strong>perfect collinearity</strong></span>, i.e. <span class="math inline">\(\boldsymbol{X}\)</span> has full rank and we can compute <span class="math inline">\((\boldsymbol{X}&#39; \boldsymbol{X})^{-1}\)</span>.</li>
 <li><span class="col2"><strong>Homoskedasticity</strong></span> and no <span class="col2"><strong>serial correlation</strong></span>, i.e. <span class="math inline">\(\operatorname{Var}(\boldsymbol{u} \mid X) = \sigma^2 \boldsymbol{I}\)</span>.</li>
 </ul>
-<p>The first four assumptions imply that <span class="math inline">\(\hat{\boldsymbol{\beta}}\)</span> is <span class="col1"><strong>unbiased</strong></span>, the last one implies that <span class="math inline">\(\hat\sigma^2\)</span> is <span class="col1"><strong>unbiased</strong></span> and, hence, that the estimate is <span class="col1"><strong>efficient</strong></span>.</p>
+<p>The first four assumptions imply that <span class="math inline">\(\hat{\boldsymbol{\beta}}\)</span> is <span class="col1"><strong>unbiased</strong></span>. Adding the last one, <span class="math inline">\(\hat{\boldsymbol{\beta}}\)</span> is <span class="col1"><strong>efficient</strong></span> (best among all linear unbiased estimators), and <span class="math inline">\(\hat\sigma^2\)</span> is <span class="col1"><strong>unbiased</strong></span>.</p>
 </section>
 <section id="exogeneity" class="slide level2">
 <h2>Exogeneity</h2>
 <ul>
 <li>Exogeneity is a weaker form of <span class="col1"><strong>ignorability</strong></span></li>
-<li>The exogeneity assumption <span class="math inline">\(\mathbb{E}[\boldsymbol{u} \mid X] = 0\)</span> is sometimes substituted with <span class="col1"><strong>weak exogeneity</strong></span> <span class="math inline">\(\mathrm{Cov}(X,\boldsymbol{u}) = 0\)</span></li>
+<li>The exogeneity assumption <span class="math inline">\(\mathbb{E}[\boldsymbol{u} \mid X] = 0\)</span> is sometimes substituted with the weaker assumption of zero correlation, <span class="math inline">\(\mathrm{Cov}(X,\boldsymbol{u}) = 0\)</span> (sometimes called <span class="col1"><strong>weak exogeneity</strong></span>)</li>
 <li>This guarantees consistency, but not unbiasedness of the estimator.</li>
 <li>A failure of exogeneity is called <span class="col1"><strong>endogeneity</strong></span></li>
 <li>It causes bias and inconsistency by confounding the effects of our regressors <span class="col2"><strong>X</strong></span> and the true errors <span class="col2"><strong>u</strong></span> on <span class="col2"><strong>y</strong></span></li>
 <li><span class="col1"><strong>Parameter bias and consistency</strong></span>: An estimate <span class="math inline">\(\hat\theta\)</span> is <span class="col2"><strong>unbiased</strong></span> if <span class="math inline">\(\mathbb{E}[\hat{\theta}] = \theta\)</span>. It is <span class="col2"><strong>consistent</strong></span> if it converges in probability to the true parameter with increasing data:</li>
 </ul>
 <p><span class="math display">\[
-\mathrm{plim}_{N \to \infty}  \, |\hat{\theta} - \theta| &gt; \varepsilon \,  = 0
+\lim_{N \to \infty} \mathbb{P}\big(|\hat{\theta} - \theta| &gt; \varepsilon\big) = 0 \quad \text{for all } \varepsilon &gt; 0, \qquad \text{i.e. } \operatorname{plim}_{N \to \infty} \hat{\theta} = \theta
 \]</span></p>
 </section>
 <section id="the-effect-of-endogeneity" class="slide level2">
@@ -1276,7 +1276,7 @@ margin-right: 0; }
 \]</span></p>
 <ul>
 <li>Under exogeneity, we get the correct effect since the second term is zero.</li>
-<li>However, if <span class="math inline">\(x_1\)</span> and <span class="math inline">\(e\)</span> are correlated, we have <span class="math inline">\(\mathbb{E}[\boldsymbol{u} \mid X] = \theta_1 x_1 + \theta_0 \quad \text{with } \theta_1 \neq 0\)</span> We cannot separate the effects of observed factors (<span class="math inline">\(\beta_1\)</span>) and unobserved ones (<span class="math inline">\(\theta_1\)</span>) and estimate</li>
+<li>However, if <span class="math inline">\(x_1\)</span> and <span class="math inline">\(u\)</span> are correlated, we have <span class="math inline">\(\mathbb{E}[\boldsymbol{u} \mid X] = \theta_1 x_1 + \theta_0 \quad \text{with } \theta_1 \neq 0\)</span>. We cannot separate the effects of observed factors (<span class="math inline">\(\beta_1\)</span>) and unobserved ones (<span class="math inline">\(\theta_1\)</span>) and estimate <span class="math inline">\(\beta_1 + \theta_1\)</span>:</li>
 </ul>
 <p><span class="math display">\[
 \mathbb{E}[\boldsymbol{y} \mid \boldsymbol{X}^{*}] - \mathbb{E}[\boldsymbol{y} \mid \boldsymbol{X}]
@@ -1290,7 +1290,7 @@ margin-right: 0; }
 <li>It can help to think in terms of <span class="col2"><strong>frameworks</strong></span> for causal inference.</li>
 <li>You can use either <span class="col1"><strong>directed acyclic graphs</strong></span></li>
 <li>And/or <span class="col1"><strong>potential outcomes</strong></span> and <span class="col1"><strong>ignorability</strong></span> of a treatment.</li>
-<li>There are many <span class="col2"><strong>common issues</strong></span> that we’ll cover in more details</li>
+<li>There are many <span class="col2"><strong>common issues</strong></span> that we’ll cover in more detail</li>
 </ul>
 <div class="centering">
 <p><img role="img" data-src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPCEtLSBUaGlzIGZpbGUgd2FzIGdlbmVyYXRlZCBieSBkdmlzdmdtIDMuMi4xIC0tPgo8c3ZnIHZlcnNpb249JzEuMScgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB4bWxuczp4bGluaz0naHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluaycgd2lkdGg9JzExNy42MDk2cHQnIGhlaWdodD0nMzIuOTMzN3B0JyB2aWV3Qm94PSctNzIuMDAwMDUgLTcyLjAwMDA1IDExNy42MDk2IDMyLjkzMzcnPgo8c3R5bGUgdHlwZT0ndGV4dC9jc3MnPgo8IVtDREFUQVtAZm9udC1mYWNle2ZvbnQtZmFtaWx5OmNtcjEwO3NyYzp1cmwoZGF0YTphcHBsaWNhdGlvbi94LWZvbnQtd29mZjtiYXNlNjQsZDA5R1JnQUJBQUFBQUFhY0FBb0FBQUFBQjlBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUJQVXk4eUFBQUE5QUFBQUVjQUFBQmdoWDJ1M0dOdFlYQUFBQUU4QUFBQVFnQUFBRlFBK1B4SVoyeDVaZ0FBQVlBQUFBT2lBQUFFYUdEOWxxMW9aV0ZrQUFBRkpBQUFBQzhBQUFBMks1MDlYMmhvWldFQUFBVlVBQUFBSUFBQUFDUUZtUUZiYUcxMGVBQUFCWFFBQUFBZ0FBQUFJQSs3QU5sc2IyTmhBQUFGbEFBQUFCSUFBQUFTQlFnRHZHMWhlSEFBQUFXb0FBQUFHQUFBQUNBQUN3Qk5ibUZ0WlFBQUJjQUFBQURPQUFBQk9JTGpLcWR3YjNOMEFBQUdrQUFBQUF3QUFBQWdBQU1BQUhqYVkyQm0vTTQ0Z1lHVmdZRnBGdFBaZnlJTS9TQ2E4UTNqR3daalJrNEdJR0JqZ0FOR0J3U2JJYVc0TEIwb21maWJnWm5oUDVEUHpNQUlWb05ROFI4b0RBQWs0UTZDQUhqYVkyQmdZR0pnWUdBR1loRWd5UWltV1JnY2dEUVBBd2RRam9VaGtTR1pJWldoOURmRC8vOUFVUWl2R01UN3YrRC8vUC96L2s5a1pRZnJnd01BN0dvUU13QUFlTnBOazh0dkcxVVV4dWM3ZHpKamp4Mi9aOGJ2c1pONHh2YkVOdkZreG5FZWpwdEhVd3BKRkVKcHFrQ1FXbEJac0tHb2FVRjAweUloZGtoVUlQZ1RFQnVrcWp1V0NLVFNGVUpJYkZqd0gxQllzRWs0azdZU282dlJQVmRYOS96Tzk1MGprZFErL1J2LzRyRTBKeTFLVWlOQmp1M1l3V0NFZ2QvRjlKU2lWcUVxcXUzd1FXRHlYbGNNMHdnR3ZxY240SFRoSkdCV0tSamdVbUx6ZWhESTZDMzByelZwdlZrWTYvVWNxT1BLZEREZUhoZmpoR1JlSzZJb1J0bVpsdmJSb2NEODlxN1lhWGlVejY5TVh5aWFrN0EzVm5NbG1vcTUvSXczQmkyVlY2ekhTbHZBZElmRFpZZmcvUlE1NmpvOUdtMUovRUdhUHYwSDMrQ1IxSlNrZ1dIQkdEQlo0SmxueUlyS2RFemROOHlRbjJ2cVFyVlY1YmJjbWVpNTFtNGVreEdaVEMxdDc3OStSOUNIVjFlT1NNeDJCTEpXZFNzNjIrbitjZHlkYUJNMXoydWd0SnRKdFdXNis5YlZUOFhpZkEreUc2dkpwVGhvdGl0SkpGV2VjY1FrVjVLeVhoQnE2TmhKTUlYQk5LYXhpbEJTNDM5WXpHZ296dnQvSWE3RThxdmxkclFaUmRUSUxEbWFtM0RMTU9WcU5ON2NPN3duNlBiaG0xY0FMUTJxK0lZK0o0dXExcmhUZWMycE9CQUpKYk0xS2F4T1BNNDYzMzNuMnNkQzNOcE5xbUJ0TFBiMUJuNlcxbGtiVG5tbVFHQ1lnNEJaVk4zb3dYYUM4QmNhK0h3WnpHYzd6TzBvQTk4MlE4UE5FWHliNy8zcUw1a3VjT0dOZUZCTmE3S2FFQ0tsS0VBeWFyNTR6Z1B0ZHVxTHhaZ0Y3QnhrbHFkeldWbUVOK0tVT0RkZVdwQWJpdk9qbHM1TitaMWRRbFJQYVFRVXI1Y0lwQlJhS1VmZ2hZcGJWNVZjUHRwckRmY0pDU3VmbG9IQ0p5VWdzNzREK0k2ZkZablE4K3pwRTd4S3g1TEZTcWNWTnQzc243VmpqdG5EZXRMVFBoZktCNTcrSFVVbUpqdGxCOFZlVUhGVExmbnl4V3FsOERtK1B2a3o2U1J0ZVhHNHNPaGRJc3BxNVgyVURIVTBXdi9lQ25QVVQ1L1FESDZRNmp3UnlsTXpCMzVncS80Z3pZYUdzL0U4R09ncVB1dGNmcnVpeW1sQmhlRVhWQjBOMTBLcnZxVHEvUDI5STZKT05EWTMvR3F0SnF6NHliZXRaZERCNXNPR0FZN3VOM1RVWXR3L1pXNmllL1FMVCtCTG5KNmZYWUxPN2VNYkFaZHpsc1ZSbndhK0YxYm5zWkVqTXZRY054UFQyQ3JQS2RmYjhIeWJ2UTZIbDVINURJK29NTkRIYXpmN0ZuNkQxYi94SG0vMjl1VDFqVzFqMDV4WXZ0THY1UExJeG9xUm1TRjljUEx1NzVDekdtQk82bm9qT0JJczFNTnlyaVpEMUpDbzQrV1RCL1VFYXVKWlpOMThwZDFFcWp3eGczYWxKYU5nNTBTVXptL2VzcXpqVkRaU1VuUURzUWcyTHZLby9nY0llYWtrQUFCNDJtTmdaR0JnQUdLWDIyTFM4ZncyWHhtWVdSaEE0Q2xqelRrRS9mOHpVelBUWlNDWGc0RUpKQW9BRnJjS3J3QjQybU5nWkdCZ1p2alB3TURBMU1BZy9QOFNVek1EVUFRRmNBQUFYaEFEK0FLQUFBQUNBQUFxQWNjQUl3SEhBQjBCa3dBZkFZMEFFd0k0QUNFQ1ZRQWNBQUFBQUFCZUFLSUE3QUZZQVlvQndnSTBBQUI0Mm1OZ1pHQmc0R0R3WVdCaUFBRkdCalFBQUFqQ0FGbDQya1dNUFUvRE1CUkZUMFJhaVRDd0lBWUc4TUFjeFMwelM0ZE9YVHV4dExXcE1zU3BuRFJTSmNUSTcrYldXT0pKZmpyMzR4bW8rS2JnT2dYM2FWK25aQ2IxeHpQdWVNZzhsM3JKWFBIRUt6Y1U1YTJjWjk0emwwbytNczk0NURQelhQNVg1b28zZmxaOWR6cVBQcHBONzN3TWh5N2FadXZqMFBiQjJMcEpldTJEajd2Uk83Ty9HRGUxdzNUc3pMSmUxSllWUFIwbnpveDRJb2FOSEpjNGNGQVdzVFJza3pQUUtnMXFXV3E1Ly9sYWVVaWRYZnJKcWJQbm91MllkRFZvSDlVMkxIVzUwTE8vWTBrdkR3QUFlTnBqWUdiQUN3QUFmUUFFKSBmb3JtYXQoJ3dvZmYnKTt9CnRleHQuZjAge2ZvbnQtZmFtaWx5OmNtcjEwO2ZvbnQtc2l6ZTo5Ljk2MjY0cHh9Cl1dPgo8L3N0eWxlPgo8ZyBpZD0ncGFnZTEnPgo8cGF0aCBkPSdNLTM5Ljk5NjEtNTUuNTM1MTU3Qy0zOS45OTYxLTY0LjMxNjQxLTQ3LjExMzI4LTcxLjQzNzUtNTUuODk4NDM2LTcxLjQzNzVDLTY0LjY3OTY5LTcxLjQzNzUtNzEuODAwOC02NC4zMTY0MS03MS44MDA4LTU1LjUzNTE1N0MtNzEuODAwOC00Ni43NS02NC42Nzk2OS0zOS42MzI4LTU1Ljg5ODQzNi0zOS42MzI4Qy00Ny4xMTMyOC0zOS42MzI4LTM5Ljk5NjEtNDYuNzUtMzkuOTk2MS01NS41MzUxNTdaJyBzdHJva2U9JyMwMDAnIGZpbGw9J25vbmUnIHN0cm9rZS13aWR0aD0nLjM5ODUnLz4KPHRleHQgY2xhc3M9J2YwJyB4PSctNTUuODk3NzQ0JyB5PSctNTUuNTM0MTE4JyB0cmFuc2Zvcm09J21hdHJpeCgxIDAgMCAxIC0xMS42NTA5IDIuMTQ0NyknPmNhdXNlPC90ZXh0Pgo8cGF0aCBkPSdNNDUuNDEwMy01NS41MzUxNTdDNDUuNDEwMy02NC41MTk1MyAzOC4xMjUtNzEuODAwOCAyOS4xNDQ1LTcxLjgwMDhDMjAuMTYwMi03MS44MDA4IDEyLjg3NS02NC41MTk1MyAxMi44NzUtNTUuNTM1MTU3QzEyLjg3NS00Ni41NTA3OCAyMC4xNjAyLTM5LjI2NTYgMjkuMTQ0NS0zOS4yNjU2QzM4LjEyNS0zOS4yNjU2IDQ1LjQxMDMtNDYuNTUwNzggNDUuNDEwMy01NS41MzUxNTdaJyBzdHJva2U9JyMwMDAnIGZpbGw9J25vbmUnIHN0cm9rZS13aWR0aD0nLjM5ODUnIHN0cm9rZS1taXRlcmxpbWl0PScxMCcvPgo8dGV4dCBjbGFzcz0nZjAnIHg9Jy01NS44OTc3NDQnIHk9Jy01NS41MzQxMTgnIHRyYW5zZm9ybT0nbWF0cml4KDEgMCAwIDEgNzMuNTU1NiAzLjQ1OTMpJz5l76yAZWN0PC90ZXh0Pgo8cGF0aCBkPSdNLTM5Ljc5NjktNTUuNTM1MTU3SDExLjk2ODgnIHN0cm9rZT0nIzAwMCcgZmlsbD0nbm9uZScgc3Ryb2tlLXdpZHRoPScuNzk3MDEnIHN0cm9rZS1taXRlcmxpbWl0PScxMCcvPgo8cGF0aCBkPSdNMTAuNDE0MTEtNTcuNjA1NDdDMTAuNTQzMDEtNTYuODI4MTMgMTEuOTY4NzkzLTU1LjY2NDA2MyAxMi4zNTk0MTgtNTUuNTM1MTU3QzExLjk2ODc5My01NS40MDYyNSAxMC41NDMwMS01NC4yMzgyOCAxMC40MTQxMS01My40NjA5NCcgc3Ryb2tlPScjMDAwJyBmaWxsPSdub25lJyBzdHJva2Utd2lkdGg9Jy42Mzc2JyBzdHJva2UtbWl0ZXJsaW1pdD0nMTAnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPgo8L2c+Cjwvc3ZnPg==" style="width:60.0%"></p>
@@ -1327,12 +1327,12 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 </section>
 <section id="omitted-variable-bias" class="slide level2">
 <h2>Omitted Variable Bias</h2>
-<p>Bias from a confounder is also called <span class="col1"><strong>omitted variable bias</strong></span> it occurs when:</p>
+<p>Bias from a confounder is also called <span class="col1"><strong>omitted variable bias</strong></span>; it occurs when:</p>
 <ul>
 <li>The omitted variable is correlated with the regressors ( <span class="math inline">\(\mathrm{Cov}(x_1,x_2) \neq 0\)</span>)</li>
 <li>It is also a determinant of y (<span class="math inline">\(\beta_2 \neq 0\)</span>)</li>
 </ul>
-<p>From the previous slide, the bias is given by:<span class="math inline">\(\mathbb{E}[\hat{\beta_1}]= \beta_1 + \frac{\mathrm{Cov}(x_1,x_2)}{\mathrm{Var}(x_1)}\beta_2\)</span></p>
+<p>From the previous slide, the expected estimate is <span class="math inline">\(\mathbb{E}[\hat{\beta}_1 \mid \boldsymbol{x}_1, \boldsymbol{x}_2]= \beta_1 + \frac{\widehat{\mathrm{Cov}}(x_1,x_2)}{\widehat{\mathrm{Var}}(x_1)}\beta_2\)</span> (sample moments), and in large samples <span class="math inline">\(\operatorname{plim}\hat{\beta}_1 = \beta_1 + \frac{\mathrm{Cov}(x_1,x_2)}{\mathrm{Var}(x_1)}\beta_2\)</span>. The second term is the bias.</p>
 <div title="Practice task">
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
@@ -1359,8 +1359,8 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 <li>Many (potentially) <span class="col2"><strong>omitted variables</strong></span> cannot be observed.</li>
 <li>To solve this we might be able to use <span class="col1"><strong>proxy variables</strong></span></li>
 <li>Recall the true model: <span class="math inline">\(\boldsymbol{y} = \beta_0 + \beta_1 \boldsymbol{x}_1 + \beta_2 \boldsymbol{x}_2 + \boldsymbol{u}\)</span></li>
-<li>We cannot observe <span class="math inline">\(\boldsymbol{x}_2\)</span>, but we could control for a proxy, , that fulfills: <span class="math display">\[
-\boldsymbol{z} = \theta_0 + \theta_1 \boldsymbol{x}_2 + \boldsymbol{e}
+<li>We cannot observe <span class="math inline">\(\boldsymbol{x}_2\)</span>, but we could control for a proxy, <span class="math inline">\(\boldsymbol{z}\)</span>, that fulfills: <span class="math display">\[
+\boldsymbol{x}_2 = \theta_0 + \theta_1 \boldsymbol{z} + \boldsymbol{e}
 \]</span></li>
 <li>E.g if you are interested in understanding the effect of alcohol consumption on wage, you won’t be able to observe self-control</li>
 <li>Self-control can have an effect on both wage and alcohol consumption</li>
@@ -1372,11 +1372,11 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 <p>To use a <span class="col1"><strong>proxy variable</strong></span> to identify a causal effect, it must:</p>
 <ol type="1">
 <li><p>Correlate with the <span class="col2"><strong>omitted variable</strong></span>: <span class="math inline">\(\theta_1  \neq 0\)</span></p></li>
-<li><p>Not correlate with other <span class="col2"><strong>explanatory variables</strong></span> <span class="math inline">\(Cov(\boldsymbol{X}, \boldsymbol{e}) = 0\)</span></p></li>
-<li><p>have no direct impact on the <span class="col2"><strong>dependent variable</strong></span> <span class="math inline">\(Cov(\boldsymbol{z}, \boldsymbol{u}) = 0\)</span></p></li>
+<li><p>Capture the part of the omitted variable that is related to the other <span class="col2"><strong>explanatory variables</strong></span>, i.e. the rest must be uncorrelated with them: <span class="math inline">\(\mathrm{Cov}(\boldsymbol{x}_1, \boldsymbol{e}) = 0\)</span></p></li>
+<li><p>Have no direct impact on the <span class="col2"><strong>dependent variable</strong></span>: <span class="math inline">\(\mathrm{Cov}(\boldsymbol{z}, \boldsymbol{u}) = 0\)</span></p></li>
 </ol>
-<p>Condition 1 calls for an edge from the proxy to the confounder, while conditions 2 and 3 imply a lack of other (relevant) edges.</p>
-<p>We will revisit another type of proxy variables (Instrumental variables) later.</p>
+<p>Condition 1 calls for an edge between the proxy and the confounder, while conditions 2 and 3 imply a lack of other (relevant) edges.</p>
+<p>We will revisit a related idea, <span class="col2"><strong>instrumental variables</strong></span>, later. Note that, unlike a proxy, an instrument must be <em>unrelated</em> to the confounder.</p>
 </section></section>
 <section>
 <section id="selection-bias" class="title-slide slide level1 center">
@@ -1390,8 +1390,8 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 <p style="font-family:&#39;Red Hat Display&#39;,&#39;Inter&#39;,Helvetica,sans-serif;font-size:1.5em;margin:5px 0;font-weight:800;"><a href="#simultaneity" style="text-decoration:none;color:var(--primary-color-lightened, #ffffff) !important;font-weight:800;">Simultaneity</a></p>
 <p style="font-family:&#39;Red Hat Display&#39;,&#39;Inter&#39;,Helvetica,sans-serif;font-size:1.2em;margin:5px 0;font-weight:800;"><a href="#outlook" style="text-decoration:none;color:var(--primary-color-semilight, #ffffff) !important;font-weight:800;">Outlook</a></p></div>
 </section>
-<section id="type-of-selection-bias" class="slide level2">
-<h2>Type of Selection Bias</h2>
+<section id="types-of-selection-bias" class="slide level2">
+<h2>Types of Selection Bias</h2>
 <ul>
 <li>If the sample is not <span class="col2"><strong>random</strong></span>, we may speak of <span class="col1"><strong>selection bias</strong></span></li>
 <li>It is the idea that some subjects are more or less likely to be selected for our sample than others, distorting statistical insight</li>
@@ -1447,8 +1447,8 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 <h2>Non-random missingness</h2>
 <p>If there seems to be a pattern to missingness we may have to account for it to <span class="col1"><strong>avoid bias</strong></span> or to benefit from accounting for it.</p>
 <ul>
-<li><span class="col1"><strong>Truncation</strong></span>: If samples where a value exceeds some threshold are missing, it is truncated</li>
-<li><span class="col1"><strong>Censoring</strong></span>: when only parts of the sample are known, we speak of censoring if</li>
+<li><span class="col1"><strong>Truncation</strong></span>: If observations where a value exceeds some threshold are missing from the sample entirely, the sample is truncated</li>
+<li><span class="col1"><strong>Censoring</strong></span>: If observations are in the sample, but for some of them we only know that the value lies above/below a threshold, we speak of censoring, e.g. if</li>
 </ul>
 <ol type="1">
 <li>Values are too low/high for our instruments to measure</li>
@@ -1466,8 +1466,8 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 <li>random chance</li>
 </ul>
 <p><span class="col1"><strong>Outliers</strong></span> may have a large impact on estimates, i.e <span class="col2"><strong>high influence</strong></span>.</p>
-<p>For <span class="math inline">\(\boldsymbol{\beta}_{OLS}\)</span> an <span class="col2"><strong>influential observation</strong></span>, <span class="math inline">\(i\)</span>, has a combination of <span class="col4"><strong>high residual</strong></span> <span class="math inline">\(\boldsymbol{e}_i\)</span> and a <span class="col4"><strong>high leverage</strong></span> <span class="math inline">\(\boldsymbol{h}_i = [\boldsymbol{X}(\boldsymbol{X}&#39;\boldsymbol{X})^{-1}\boldsymbol{X}&#39;]_{ii}\)</span>.</p>
-<p>Its influence is given by: <span class="math inline">\(\boldsymbol{\beta} - \boldsymbol{\beta}_{(i)} = \frac{(\boldsymbol{X}&#39;\boldsymbol{X})^{-1}\boldsymbol{x}_{i}&#39;\boldsymbol{e}_i}{1-\boldsymbol{h}_i}\)</span></p>
+<p>For <span class="math inline">\(\hat{\boldsymbol{\beta}}_{OLS}\)</span> an <span class="col2"><strong>influential observation</strong></span>, <span class="math inline">\(i\)</span>, has a combination of <span class="col4"><strong>high residual</strong></span> <span class="math inline">\(e_i\)</span> and a <span class="col4"><strong>high leverage</strong></span> <span class="math inline">\(h_i = [\boldsymbol{X}(\boldsymbol{X}&#39;\boldsymbol{X})^{-1}\boldsymbol{X}&#39;]_{ii}\)</span>.</p>
+<p>Its influence is given by: <span class="math inline">\(\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}_{(i)} = \frac{(\boldsymbol{X}&#39;\boldsymbol{X})^{-1}\boldsymbol{x}_{i}&#39;e_i}{1-h_i}\)</span>, where <span class="math inline">\(\hat{\boldsymbol{\beta}}_{(i)}\)</span> is the estimate without observation <span class="math inline">\(i\)</span> and <span class="math inline">\(\boldsymbol{x}_i\)</span> is the <span class="math inline">\(i\)</span>-th row of <span class="math inline">\(\boldsymbol{X}\)</span>.</p>
 </section>
 <section id="example" class="slide level2">
 <h2>Example</h2>
@@ -1483,24 +1483,24 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 <li>It can be tempting to remove outliers from the analysis as supposed errors</li>
 <li>But, they may convey <span class="col1"><strong>the most interesting aspects</strong></span> of the problem</li>
 <li>A good model allows us to learn, and accommodates exceptional cases</li>
-<li>There are many estimation methods that are <span class="col1"><strong>more robust to few observations</strong></span></li>
-<li>Example: M-, S-, or Least Absolute Deviation estimation, where we minimize absolute residuals <span class="math inline">\(\boldsymbol{\beta}_{LAD} = \arg\min_{\boldsymbol{\beta}}{|\boldsymbol{y}-\boldsymbol{X}\boldsymbol{\beta}|}\)</span></li>
+<li>There are many estimation methods that are <span class="col1"><strong>more robust to a few extreme observations</strong></span></li>
+<li>Examples: M- or S-estimation, or Least Absolute Deviation estimation, where we minimize the sum of absolute residuals <span class="math inline">\(\hat{\boldsymbol{\beta}}_{LAD} = \arg\min_{\boldsymbol{\beta}} \sum_{i=1}^N |y_i-\boldsymbol{x}_i\boldsymbol{\beta}|\)</span></li>
 </ul>
 </section>
 <section id="measurement-errors-in-the-dependent-variable" class="slide level2">
 <h2>Measurement Errors in the Dependent Variable</h2>
 <ul>
-<li>Consider a true <span class="math inline">\(f\)</span> with one explanatory variable <span class="math inline">\(\boldsymbol{x}\)</span>, where the dependent variable <span class="math inline">\(\boldsymbol{y}\)</span> is <span class="col1"><strong>observed with additional errors ()</strong></span>.</li>
+<li>Consider a true <span class="math inline">\(f\)</span> with one explanatory variable <span class="math inline">\(\boldsymbol{x}\)</span>, where the dependent variable <span class="math inline">\(\boldsymbol{y}\)</span> is <span class="col1"><strong>observed with additional errors</strong></span> <span class="math inline">\(\boldsymbol{u}\)</span>.</li>
 <li>We only observe <span class="math inline">\(\boldsymbol{z} = \boldsymbol{y} + \boldsymbol{u}\)</span></li>
-<li>We estimate: <span class="math inline">\(\boldsymbol{z} = \beta \boldsymbol{x} + \boldsymbol{e} + \boldsymbol{u}\)</span></li>
+<li>With the true model <span class="math inline">\(\boldsymbol{y} = \beta \boldsymbol{x} + \boldsymbol{e}\)</span>, we estimate: <span class="math inline">\(\boldsymbol{z} = \beta \boldsymbol{x} + \boldsymbol{e} + \boldsymbol{u}\)</span></li>
 <li>What happens? It depends on whether <span class="math inline">\(\boldsymbol{u}\)</span> is random.</li>
 </ul>
 </section>
-<section id="errors-in-th-explanatory-variable" class="slide level2">
-<h2>Errors in th Explanatory Variable</h2>
+<section id="errors-in-the-explanatory-variable" class="slide level2">
+<h2>Errors in the Explanatory Variable</h2>
 <ul>
 <li>Now, consider a true <span class="math inline">\(f\)</span> with one explanatory variable <span class="math inline">\(\boldsymbol{x}\)</span> that is itself <span class="col1"><strong>observed with errors</strong></span></li>
-<li>We want <span class="math inline">\(\boldsymbol{y} = \beta (\boldsymbol{z} - \boldsymbol{u}) + \boldsymbol{e}\)</span>, but only observe <span class="math inline">\(\boldsymbol{z} = \boldsymbol{x} + \boldsymbol{u}\)</span> and estimate <span class="math display">\[
+<li>We want <span class="math inline">\(\boldsymbol{y} = \beta \boldsymbol{x} + \boldsymbol{e}\)</span>, but only observe <span class="math inline">\(\boldsymbol{z} = \boldsymbol{x} + \boldsymbol{u}\)</span>. Substituting <span class="math inline">\(\boldsymbol{x} = \boldsymbol{z} - \boldsymbol{u}\)</span> gives <span class="math display">\[
 \boldsymbol{y} = \beta(\boldsymbol{z} - \boldsymbol{u}) + \boldsymbol{e}
 \]</span></li>
 <li>We can collect the errors in <span class="math inline">\(\boldsymbol{a} = \boldsymbol{e} - \beta\boldsymbol{u}\)</span> and rewrite as <span class="math display">\[
@@ -1511,26 +1511,25 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 </section>
 <section id="attenuation-bias" class="slide level2">
 <h2>Attenuation Bias</h2>
-<p>Consider a weaker version of <span class="col1"><strong>ignorability</strong></span> of the treatment — we want <span class="math inline">\(\mathrm{Cov}(\boldsymbol{x}, \boldsymbol{e}) = 0\)</span></p>
-<p>With the measurement error in <span class="math inline">\(\boldsymbol{x}\)</span>, we estimate <span class="math inline">\(\boldsymbol{y} = \beta \boldsymbol{z} + \boldsymbol{a}\)</span> and find that</p>
-<p><span class="math display">\[
-\mathrm{Cov}(\boldsymbol{z}, \boldsymbol{a}) = \mathrm{Cov}(\boldsymbol{z}, \boldsymbol{e} - \beta \boldsymbol{u}) = \mathrm{Cov}(\boldsymbol{x} + \boldsymbol{u}, \boldsymbol{e} - \beta \boldsymbol{u}) \neq 0
-\]</span></p>
-<p>We may assume:</p>
+<p>Consider a weaker version of <span class="col1"><strong>ignorability</strong></span> of the treatment — for OLS to be consistent, we want the regressor to be uncorrelated with the error.</p>
+<p>With the measurement error in <span class="math inline">\(\boldsymbol{x}\)</span>, we estimate <span class="math inline">\(\boldsymbol{y} = \beta \boldsymbol{z} + \boldsymbol{a}\)</span>. We may assume (classical measurement error):</p>
 <ol type="1">
 <li><span class="math inline">\(\mathrm{Cov}(\boldsymbol{x}, \boldsymbol{e}) = 0\)</span></li>
 <li><span class="math inline">\(\mathrm{Cov}(\boldsymbol{x}, \boldsymbol{u}) = 0\)</span></li>
 <li><span class="math inline">\(\mathrm{Cov}(\boldsymbol{u}, \boldsymbol{e}) = 0\)</span></li>
 </ol>
-<p>But <span class="math inline">\(\mathrm{Cov}(\boldsymbol{u}, -\beta \boldsymbol{u}) = - \beta \mathbb{E}[\boldsymbol{u}^2]\)</span>.</p>
+<p>But even then, we find that</p>
+<p><span class="math display">\[
+\mathrm{Cov}(\boldsymbol{z}, \boldsymbol{a}) = \mathrm{Cov}(\boldsymbol{x} + \boldsymbol{u}, \boldsymbol{e} - \beta \boldsymbol{u}) = \mathrm{Cov}(\boldsymbol{u}, -\beta \boldsymbol{u}) = - \beta \sigma^2_{\boldsymbol{u}} \neq 0.
+\]</span></p>
 </section>
 <section id="attenuation-bias-2" class="slide level2">
 <h2>Attenuation Bias (2)</h2>
 <p>Here the bias is given by:</p>
 <p><span class="math display">\[
-\mathbb{E}[\hat{\beta}] = \beta \frac{\sigma^2_{\boldsymbol{x}}}{\sigma^2_{\boldsymbol{x}} + \sigma^2_{\boldsymbol{u}}}
+\operatorname{plim} \hat{\beta} = \beta \frac{\sigma^2_{\boldsymbol{x}}}{\sigma^2_{\boldsymbol{x}} + \sigma^2_{\boldsymbol{u}}}
 \]</span></p>
-<p>The bias goes toward 0, and reduce the size of the estimates.</p>
+<p>Since the fraction lies between 0 and 1, the estimate is biased toward 0 (attenuated): <span class="math inline">\(|\operatorname{plim}\hat{\beta}| &lt; |\beta|\)</span> whenever <span class="math inline">\(\sigma^2_{\boldsymbol{u}} &gt; 0\)</span>.</p>
 </section>
 <section id="attenuation-bias-proof" class="slide level2">
 <h2>Attenuation bias proof</h2>
@@ -1539,16 +1538,16 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 \begin{aligned}
 \boldsymbol{y} = \beta (\boldsymbol{z} - \boldsymbol{u}) + \boldsymbol{e} &amp;= \beta \boldsymbol{z} + \boldsymbol{e} - \beta \boldsymbol{u} = \beta \boldsymbol{z} + \tilde{\boldsymbol{e}},\\
 \hat{\beta} &amp;= (\boldsymbol{z}&#39;\boldsymbol{z})^{-1} \boldsymbol{z}&#39;\boldsymbol{y} = \beta + (\boldsymbol{z}&#39;\boldsymbol{z})^{-1} \boldsymbol{z}&#39;\tilde{\boldsymbol{e}},\\
-\hat{\beta} &amp;= \beta + (\boldsymbol{z}&#39;\boldsymbol{z})^{-1} \boldsymbol{z}&#39;\boldsymbol{e} - (\boldsymbol{z}&#39;\boldsymbol{z})^{-1} \boldsymbol{z}&#39;\beta \boldsymbol{u},\\
-\hat{\beta} &amp;= \beta + 0 - \beta (\boldsymbol{z}&#39;\boldsymbol{z})^{-1} \boldsymbol{z}&#39;\boldsymbol{u},\\
-\hat{\beta} &amp;= \beta - \beta \left[ (\boldsymbol{x} + \boldsymbol{u})&#39;(\boldsymbol{x} + \boldsymbol{u}) \right]^{-1} (\boldsymbol{x} + \boldsymbol{u})&#39;\boldsymbol{u},\\
-\mathbb{E}[\hat{\beta}] &amp;=
+\hat{\beta} &amp;= \beta + \left(\tfrac{1}{N}\boldsymbol{z}&#39;\boldsymbol{z}\right)^{-1} \tfrac{1}{N}\boldsymbol{z}&#39;\boldsymbol{e} - \beta \left(\tfrac{1}{N}\boldsymbol{z}&#39;\boldsymbol{z}\right)^{-1} \tfrac{1}{N}\boldsymbol{z}&#39;\boldsymbol{u},\\
+\operatorname{plim}\hat{\beta} &amp;= \beta + \frac{\operatorname{Cov}(\boldsymbol{x} + \boldsymbol{u}, \boldsymbol{e})}{\mathbb{V}(\boldsymbol{x} + \boldsymbol{u})} - \beta \frac{\operatorname{Cov}(\boldsymbol{x} + \boldsymbol{u}, \boldsymbol{u})}{\mathbb{V}(\boldsymbol{x} + \boldsymbol{u})},\\
+\operatorname{plim}\hat{\beta} &amp;=
 \beta \left(
 1 - \frac{\operatorname{Cov}(\boldsymbol{x}, \boldsymbol{u}) + \mathbb{V}(\boldsymbol{u})}
-{\mathbb{V}(\boldsymbol{x}) + \operatorname{Cov}(\boldsymbol{x}, \boldsymbol{u}) + \mathbb{V}(\boldsymbol{u})}
-\right),
+{\mathbb{V}(\boldsymbol{x}) + 2\operatorname{Cov}(\boldsymbol{x}, \boldsymbol{u}) + \mathbb{V}(\boldsymbol{u})}
+\right) = \beta \frac{\sigma^2_{\boldsymbol{x}}}{\sigma^2_{\boldsymbol{x}} + \sigma^2_{\boldsymbol{u}}},
 \end{aligned}
 \]</span></p>
+<p>using assumptions 1–3 (so the second term and <span class="math inline">\(\operatorname{Cov}(\boldsymbol{x}, \boldsymbol{u})\)</span> vanish) and zero means.</p>
 </section></section>
 <section>
 <section id="simultaneity" class="title-slide slide level1 center">
@@ -1594,7 +1593,7 @@ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + e
 </section>
 <section id="simultaneity-1" class="slide level2">
 <h2>Simultaneity</h2>
-<p>With <span class="col1"><strong>simulatneity</strong></span> we need to disentangle the effects. Consider the following supply and demand functions, driven by the price <span class="math inline">\(p\)</span>: <span class="math display">\[
+<p>With <span class="col1"><strong>simultaneity</strong></span> we need to disentangle the effects. Consider the following supply and demand functions, driven by the price <span class="math inline">\(p\)</span>: <span class="math display">\[
 d = \beta^d p + u^d
 \]</span></p>
 <p><span class="math display">\[
@@ -1602,7 +1601,7 @@ s = \beta^s p + u^s
 \]</span></p>
 <p>We can’t observe supply and demand, but, we observed the <span class="col2"><strong>quantity sold q</strong></span>, at equilibrium (<span class="math inline">\(q=d=s\)</span>):</p>
 <p><span class="math display">\[
-q = \beta^d p + e^d = \beta^s p + u^s
+q = \beta^d p + u^d = \beta^s p + u^s
 \]</span></p>
 <p>In this setting it is impossible to differentiate between the effect of price on supply or demand.</p>
 </section>
@@ -1613,7 +1612,7 @@ q = \beta^d p + e^d = \beta^s p + u^s
 <p><span class="math display">\[\beta^d p = \beta^s p + u^s - u^d, \]</span></p>
 <p><span class="math display">\[\beta^d p - \beta^s p = u^s - u^d, \]</span> <span class="math display">\[p(\beta^d - \beta^s) = u^s - u^d, \]</span></p>
 <p><span class="math display">\[p = \frac{u^s - u^d}{\beta^d - \beta^s}.\]</span></p>
-<p>The effect of interest, p, is a <span class="col1"><strong>function of the errors</strong></span>. Thus, we can’t distinguish the effects. If we regress <span class="math inline">\(q\)</span> on <span class="math inline">\(p\)</span>, we can’t tell whether the effect stems from the demand or supply.</p>
+<p>The regressor <span class="math inline">\(p\)</span> is a <span class="col1"><strong>function of the errors</strong></span> <span class="math inline">\(u^d\)</span> and <span class="math inline">\(u^s\)</span>, so it is correlated with both (endogenous). Thus, we can’t distinguish the effects. If we regress <span class="math inline">\(q\)</span> on <span class="math inline">\(p\)</span>, we can’t tell whether the effect stems from the demand or supply.</p>
 </section>
 <section id="structural-equations-and-simultaneity-bias" class="slide level2">
 <h2>Structural equations and simultaneity bias</h2>
@@ -1629,7 +1628,7 @@ z = \theta_1 y + \theta_2 x_2 + v
 z = \gamma_1 x_1 + \gamma_2 x_2 + \varepsilon
 \]</span></p>
 <p>Where: <span class="math display">\[
-\gamma_1 = \frac{\theta_1 \beta_2}{1- \theta_1 \beta_2} ; \gamma_2 = \frac{\theta_2}{1- \theta_1 \beta_1} ; \varepsilon = \frac{\theta_1 u+v}{1-\theta_1 \beta_1}
+\gamma_1 = \frac{\theta_1 \beta_2}{1- \theta_1 \beta_1} ; \gamma_2 = \frac{\theta_2}{1- \theta_1 \beta_1} ; \varepsilon = \frac{\theta_1 u+v}{1-\theta_1 \beta_1}
 \]</span></p>
 </section>
 <section id="simultaneity-bias" class="slide level2">
@@ -1637,16 +1636,17 @@ z = \gamma_1 x_1 + \gamma_2 x_2 + \varepsilon
 <p>The <span class="col1"><strong>reduced form</strong></span> of our <span class="col1"><strong>structural parameters</strong></span>, makes two issues clear:</p>
 <ul>
 <li>the reduced form parameters <span class="math inline">\(\gamma_1, \gamma_2\)</span> are non-linear functions of the structural parameters <span class="math inline">\(\beta, \theta\)</span></li>
-<li>The structural parameters are not ignorable - <span class="math inline">\(z\)</span> and <span class="math inline">\(u\)</span> are correlated via <span class="math inline">\(y\)</span></li>
+<li>The regressor <span class="math inline">\(z\)</span> is not ignorable in the first structural equation – <span class="math inline">\(z\)</span> and <span class="math inline">\(u\)</span> are correlated via <span class="math inline">\(y\)</span></li>
 </ul>
-<p>In this reduced form, te error term is</p>
+<p>In this reduced form, the error term is</p>
 <p><span class="math display">\[
 \varepsilon = \frac{\theta_1 u+v}{1-\theta_1\beta_1}
 \]</span></p>
-<p>where, the correlation between <span class="math inline">\(\theta_1u\)</span> and the structural regressor <span class="math inline">\(y\)</span> causes bias in</p>
+<p>which contains <span class="math inline">\(u\)</span>. Hence (with <span class="math inline">\(\mathrm{Cov}(u,v)=0\)</span> and exogenous <span class="math inline">\(x_1, x_2\)</span>) <span class="math inline">\(\mathrm{Cov}(z,u) = \frac{\theta_1 \sigma^2_u}{1-\theta_1\beta_1} \neq 0\)</span> if <span class="math inline">\(\theta_1 \neq 0\)</span>, which causes bias in the OLS estimate of</p>
 <p><span class="math display">\[
-z = \theta_1 y + \theta_2 x_2 + v
+y = \beta_1 z + \beta_2 x_1 + u.
 \]</span></p>
+<p>Analogously, <span class="math inline">\(y\)</span> is correlated with <span class="math inline">\(v\)</span>, which biases OLS in <span class="math inline">\(z = \theta_1 y + \theta_2 x_2 + v\)</span>.</p>
 </section></section>
 <section>
 <section id="outlook" class="title-slide slide level1 center">
@@ -1668,7 +1668,7 @@ z = \theta_1 y + \theta_2 x_2 + v
 <li>Historical bias, due to events outside our control</li>
 <li>Experimenter bias, where the conductor affects the experiment</li>
 <li>Diffusion, spillover effects of treatment, where spillover effects between subjects complicate inference</li>
-<li>Reversion to the mean, where larger samples tend to be less extreme</li>
+<li>Reversion to the mean, where extreme observations tend to be followed by less extreme ones (e.g. if units are selected for treatment because of extreme values)</li>
 </ul>
 </section></section>
 <section>
@@ -1685,7 +1685,7 @@ z = \theta_1 y + \theta_2 x_2 + v
 </section>
 <section id="exercise-1" class="slide level2">
 <h2>Exercise 1</h2>
-<p>You want to estimate whether time spent walking your dog improves mental health, and you have access to GPS tracker attached to the dog’s collar.</p>
+<p>You want to estimate whether time spent walking your dog improves mental health, and you have access to a GPS tracker attached to the dog’s collar.</p>
 <ul>
 <li>What regression would you run?</li>
 <li>What potential problem could arise?</li>
@@ -1694,7 +1694,7 @@ z = \theta_1 y + \theta_2 x_2 + v
 </section>
 <section id="exercise-2" class="slide level2">
 <h2>Exercise 2</h2>
-<p>What are the potential issue with the following questions that could arise:</p>
+<p>What are the potential issues that could arise with the following questions:</p>
 <ul>
 <li>Does having health insurance improve health?</li>
 <li>Does living near a high-performing school increase housing prices?</li>

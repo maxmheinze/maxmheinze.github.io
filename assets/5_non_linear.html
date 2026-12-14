@@ -1173,7 +1173,7 @@ Y =
 <h2>Understanding the LPM</h2>
 <p>The <span class="col2"><strong>LPM</strong></span> implies that <span class="math inline">\(\beta_j\)</span> gives us the <span class="col2"><strong>expected absolute change in probability</strong></span> when <span class="math inline">\(\boldsymbol{x}_j\)</span> increases by 1. This linearity assumption can be a major limitation, as probabilities are naturally nonlinear.</p>
 <p><span class="math display">\[
-\mathbb{P}(y \mid \boldsymbol{X}) = \beta_0 + \boldsymbol{x}_1\beta_1 + \dots + \boldsymbol{x}_k\beta_k
+\mathbb{P}(y = 1 \mid \boldsymbol{X}) = \beta_0 + \boldsymbol{x}_1\beta_1 + \dots + \boldsymbol{x}_k\beta_k
 \]</span></p>
 <p>This linearity assumption can be a <span class="col1"><strong>major limitation</strong></span> because:</p>
 <ul>
@@ -1204,13 +1204,13 @@ Y =
 <section id="modeling-probabilities-1" class="slide level2">
 <h2>Modeling Probabilities</h2>
 <ul>
-<li><p>When dealing with <span class="col1"><strong>probabilities</strong></span>, the linearity assumption for <span class="math inline">\(f\)</span> may be too strong. We need another approach.</p></li>
+<li><p>When dealing with <span class="col1"><strong>probabilities</strong></span>, the linearity assumption for <span class="math inline">\(\mathbb{P}(\boldsymbol{y} = 1 \mid \boldsymbol{X})\)</span> may be too strong. We need another approach.</p></li>
 <li><p>We consider a function <span class="math inline">\(G\)</span> that satisfies <span class="math inline">\(0 &lt; G(z) &lt; 1\)</span>.</p></li>
 <li><p>We can use <span class="math inline">\(G\)</span> to adapt our model to <span class="math display">\[
-P(\boldsymbol{y} \mid \boldsymbol{X}) = G(\boldsymbol{X}\beta).
+\mathbb{P}(\boldsymbol{y} = 1 \mid \boldsymbol{X}) = G(\boldsymbol{X}\beta).
 \]</span></p></li>
-<li><p>In this way, we model a latent variable <span class="math inline">\(\boldsymbol{z} = \boldsymbol{X}\beta\)</span> using a linear model and link it to the dependent variable <span class="math inline">\(\boldsymbol{y}\)</span> via the <span class="col2"><strong>non-linear</strong></span> function <span class="math inline">\(G\)</span>, giving us <span class="math inline">\(\boldsymbol{y} = G(\boldsymbol{z})\)</span>.</p></li>
-<li><p>The inverse function <span class="math inline">\(G^{-1}(z)\)</span> is called the <span class="col4"><strong>link function</strong></span>.</p></li>
+<li><p>In this way, we model a linear index <span class="math inline">\(\boldsymbol{z} = \boldsymbol{X}\beta\)</span> using a linear model and link it to the dependent variable <span class="math inline">\(\boldsymbol{y}\)</span> via the <span class="col2"><strong>non-linear</strong></span> function <span class="math inline">\(G\)</span>, giving us <span class="math inline">\(\mathbb{E}[\boldsymbol{y} \mid \boldsymbol{X}] = G(\boldsymbol{z})\)</span>.</p></li>
+<li><p>The inverse function <span class="math inline">\(G^{-1}(p)\)</span> is called the <span class="col4"><strong>link function</strong></span>.</p></li>
 <li><p>We can use different functional forms for <span class="math inline">\(G\)</span>.</p></li>
 </ul>
 </section>
@@ -1232,15 +1232,16 @@ y =
 \]</span></p>
 <p>It follows that the expected value of <span class="math inline">\(y\)</span> depends on the distribution of <span class="math inline">\(u\)</span>:</p>
 <p><span class="math display">\[
-\mathbb{P}(\boldsymbol{y} = 1 \mid \boldsymbol{X}) = \mathbb{P}(\boldsymbol{y}^* &gt;0 | \boldsymbol{X}) = \mathbb{P}(u &gt; -\boldsymbol{X} \beta)= \mathbb{P}(u &lt; \boldsymbol{X} \beta) = F_u(\boldsymbol{X})\beta)
+\mathbb{P}(\boldsymbol{y} = 1 \mid \boldsymbol{X}) = \mathbb{P}(\boldsymbol{y}^* &gt;0 | \boldsymbol{X}) = \mathbb{P}(u &gt; -\boldsymbol{X} \beta)= \mathbb{P}(u &lt; \boldsymbol{X} \beta) = F_u(\boldsymbol{X}\beta)
 \]</span></p>
+<p>The step <span class="math inline">\(\mathbb{P}(u &gt; -\boldsymbol{X}\beta) = \mathbb{P}(u &lt; \boldsymbol{X}\beta)\)</span> requires <span class="math inline">\(u\)</span> to be <span class="col1"><strong>symmetric around 0</strong></span>, which holds for the normal and the logistic distribution.</p>
 </section>
 <section id="the-logit-model" class="slide level2">
 <h2>The Logit Model</h2>
 <p>For the <span class="col1"><strong>logit model</strong></span>, we use the cumulative distribution function (CDF) of a logistic variable — the logistic function — for <span class="math inline">\(G\)</span>.</p>
 <p>The link function is the <span class="col1"><strong>log-odds</strong></span>: <span class="math inline">\(\log \frac{p}{1-p}\)</span>.</p>
 <p><span class="math display">\[
-G(\boldsymbol{z}=\frac{e^z}{e^z+1})
+G(z) = \frac{e^z}{e^z+1}
 \]</span></p>
 <div class="centering">
 <p><img role="img" data-src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmkAAAE0CAYAAAB3iaRmAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAADZ8SURBVHhe7d0HnFTV3cbxvxRBKUpTEBFQUBSRYkBRTNDAC5YEMHZFRbFGKRaMBkUTO0bBROwF0ShBY8EC8iJiFF/QiBQLvQmiwCJNEMR99zl77nJ3d3bZwZnZOzO/7+czzr1nZne56+7sM6f8z24///xzrgEAACBSKvh7AAAARAghDQAAIIIiM9y52267+SMAAIBoys1NXWyiJw0AACCCCGkAAAARREgDAACIIEIaAABABBHSAAAAIoiQBgAAEEGENAAAgAgipAEAAEQQIQ0AACCCCGkAAAARREgDkBXuvvtu+5//+R977rnnfEtizZ07137/+99b37597ZtvvvGtALDr2LsTQEK98MILLrAUdfTRR1u3bt38WWotXbrUmjRp4vbc22OPPWzdunVWuXJl/2hiXHzxxfbUU0+547/+9a82ePBgd5wICxcutDfeeMPmzJljGzdutHr16rnbAQccYO3atbO6devaP/7xD/dcXeOPP/5omzZtsh9++MGqVKliBx98sLv96le/ch8Xpn9r3t8Bf1ay+vXr22WXXebPgOyVyr079cuZG4UbgMwwaNCg3LwgoFcxd6tUqVJu8+bNc/NChH9G6uXk5OTuueee7t+TFxZ9a3zWrFmT26VLl9z777/ftxT2pz/9qeCax40b51t/mbywlXvzzTe772FeuMw94YQTck8//fTcFi1aFHytSy+9NHfZsmW5rVq1cs8L2vVv7d27t7vevKDm2qpXr577t7/9LXfbtm3+K+TmHnPMMbk1atQo+LhDDjkk97e//W3uUUcdlXvYYYfl7rvvvgXtAHJjZphk3QhpABLus88+K/ijf9ppp/nW8rVq1arc1157LXft2rW+JT4jR45013PhhRf6lsL0Ovaf//wnd+rUqb7ll9m4cWNu69at3dc88MADcxcvXuwfyRc8dv311/uW3NyePXsWfN/nz5/vW3NzN2zYkHvKKacUPNatWzf/SL5nnnmm4LHbb7/dt+b79ttvcytWrJjboEED3wJkt6L5JZk35qQBiJS8FyZbs2aNP9u57du3W16QsJ9++sm35MsLJoXmhmlI8OSTT7aqVav6lsL0efQxea/BvmUHtT366KPuWEOJsWjKRqdOnaxly5a+Jba8sFjs3xrLLbfcYjNmzHDHL774ojVu3NgdBzp06ODu99prL3dfmurVq9urr75a8DHjx4+30aNHu+Od2Weffaxz5862fv163wIgVQhpACLhgw8+sF//+tdWs2ZNF6h069Gjhy1atMg/o7CXXnrJzXPTHDPNl9LcqxYtWtjf//5369Wrl9WqVcsGDRpk06dPd59Xc9IU0I466ij/GfIDoeZyHXbYYe4xfe0999zThZknnnjCPWfWrFl2wgkn2JQpU9y55oYdeuih7nb77be7toEDB1rr1q3d11QgeuWVV1x74JNPPnGLFnRNCj36Ws2aNbN7773XP6Owzz77zIYPH+6ONeesffv27jhMgVDXve+++/qW0lWsWNH69evnzyyuOXPvvPOOm8cHILUIaQDK3d/+9jcXpD7++GMXshTYOnbsaK+//roLPx999JF/Zr4777zTTj/9dPv8889dIFKPmSbAa2K9gog+TgsDdKtQoYKtXr3alixZ4nqwwj1CCnFXX321m2D/1ltv2YIFC6x///7u36HeJlE4CfdWKci1adPG3Ro2bOja1Aunyf3ff/+9Ow9/jREjRrhr+b//+z974IEH7L///a8dc8wx7mt9+OGH/lmFjRo1yn1O+c1vfuPuizr//PPddWs1aVn17NnTH5n7+ps3b/ZnsX355Zfu+yMKeQBSLDz2WZ43AJkjnjlpM2bMyM0LU+65eUHLt+bPycoLR679V7/6VcHrhBYB5AUv13755Ze7NtHjwST3vMDnW3fYf//93WNNmjRx55o8r4n0ahs4cKBrk7xQlrv77rsX+nevXLnSPU83zfuK5Yknnih4juZ4ybx58wom7Q8fPty1yVNPPeXazjrrLN9SmCbzB5/rvvvu8607V9KctLDge6rbzJkzXVtJc9KGDh3q2vLCrW8BEM4uyb7RkwagXN1///2WF5jcseqMBapVq+bmQomGC6dNm+aOdZ/34uWO84KXuxfNCdtvv/3csXrNymLLli3u/vnnn3e9d6KeMvW8jRw50p3/EurxC+awnXrqqe5e1Guochgano3lu+++80dWrGTGL6Uh0kBe+PRHO2j49/DDD3clO9Q7CaD8ENIAlKuZM2f6I7NGjRr5o3xNmzb1R+aGMiUcWhYvXuyPzE3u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" style="width:50.0%"></p>
@@ -1270,30 +1271,30 @@ G(z) = \Phi(z) = \mathbb{P}(Z \le z), \quad \text{where } Z \sim \mathcal{N}(0,1
 </section>
 <section id="interpretation-1" class="slide level2">
 <h2>Interpretation</h2>
-<p>The interpretation of non-linear models such as logit and probit is not as straightforward as in linear models due to their non‐linearity.We can intrepret:</p>
+<p>The interpretation of non-linear models such as logit and probit is not as straightforward as in linear models due to their non‐linearity. We can interpret:</p>
 <ul>
 <li><span class="col1">sign of the coefficients</span>, the direction of the expected change</li>
 <li><span class="col1">significance</span> of coefficients</li>
 </ul>
 <p>If <span class="math inline">\(\beta_j &gt;0\)</span> we expect the probability to increase with <span class="math inline">\(\boldsymbol{x_j}\)</span>.</p>
-<p>However, we cannot interpret the magnitude of coefficients as magnitude of the effect of <span class="math inline">\(\boldsymbol{X}\)</span> on <span class="math inline">\(\boldsymbol{y}\)</span>. Instead it captures the effects of <span class="math inline">\(\boldsymbol{X}\)</span> on the latent <span class="math inline">\(\boldsymbol{z}\)</span>, which we rarely care about.</p>
+<p>However, we cannot interpret the magnitude of coefficients as magnitude of the effect of <span class="math inline">\(\boldsymbol{X}\)</span> on <span class="math inline">\(\boldsymbol{y}\)</span>. Instead it captures the effects of <span class="math inline">\(\boldsymbol{X}\)</span> on the latent <span class="math inline">\(\boldsymbol{y}^*\)</span> (via the index <span class="math inline">\(\boldsymbol{z} = \boldsymbol{X}\beta\)</span>), which we rarely care about.</p>
 </section>
 <section id="partial-effects" class="slide level2">
 <h2>Partial effects</h2>
 <p>The problem with interpreting coefficients is that the partial effects of <span class="math inline">\(x_j\)</span> are affected by all<br>
 other variables. Assume <span class="math inline">\(x_1\)</span> is a dummy. Then:</p>
 <p><span class="math display">\[
-\mathbb{P}(y \mid x_1 = 1, x_2, \ldots ) = G(\beta_0 + \beta_1 + x_2\beta_2 + \ldots)
+\mathbb{P}(y = 1 \mid x_1 = 1, x_2, \ldots ) = G(\beta_0 + \beta_1 + x_2\beta_2 + \ldots)
 \]</span></p>
 <p><span class="math display">\[
-\mathbb{P}(y \mid x_1 = 0, x_2, \ldots ) = G(\beta_0 + x_2\beta_2 + \ldots)
+\mathbb{P}(y = 1 \mid x_1 = 0, x_2, \ldots ) = G(\beta_0 + x_2\beta_2 + \ldots)
 \]</span></p>
 <p>The change depends on the level of <span class="math inline">\(x_2\)</span> and other variables.</p>
 <p>The same holds for continuous variables, where the partial effect is given by:</p>
 <p><span class="math display">\[
-\frac{\partial \, \mathbb{P}(y \mid x_j = x_{j,\cdot})}{\partial x_j} = G(z)
+\frac{\partial \, \mathbb{P}(y = 1 \mid \boldsymbol{X})}{\partial x_j} = \frac{\partial \, G(\boldsymbol{X}\beta)}{\partial x_j} = g(\boldsymbol{X}\beta)\,\beta_j
 \]</span></p>
-<p>where <span class="math inline">\(g(z) = G&#39;(z)\)</span>, i.e., the first derivative of the link function.</p>
+<p>where <span class="math inline">\(g(z) = G&#39;(z)\)</span>, i.e., the first derivative of <span class="math inline">\(G\)</span> (the density; the link function is <span class="math inline">\(G^{-1}\)</span>).</p>
 </section>
 <section id="partial-effects-2" class="slide level2">
 <h2>Partial effects (2)</h2>
@@ -1308,7 +1309,7 @@ g(\,\bar{X}\,\hat{\beta}\,)\,\hat{\beta}_j
 <li><span class="col2"><strong>Average partial effect</strong></span>: we calculate the <span class="col4"><strong>partial effect for each observation</strong></span> and then take the average.</li>
 </ul>
 <p><span class="math display">\[
-\frac{1}{N} \sum_{j=1}^{N} G(X\hat{\beta}) \, \hat{\beta}_j
+\frac{1}{N} \sum_{i=1}^{N} g(\boldsymbol{x}_i\hat{\beta}) \, \hat{\beta}_j
 \]</span></p>
 </section></section>
 <section>
@@ -1325,12 +1326,12 @@ g(\,\bar{X}\,\hat{\beta}\,)\,\hat{\beta}_j
 </section>
 <section id="testing" class="slide level2">
 <h2>Testing</h2>
-<p>To test the significance of single coefficients, we can use <span class="math inline">\(t\)</span> values.</p>
+<p>To test the significance of single coefficients, we can use <span class="math inline">\(z\)</span> values (ML estimates are asymptotically normal).</p>
 <p>For multiple coefficients we can use the <span class="col1"><strong>likelihood ratio</strong></span> test</p>
 <p><span class="math display">\[
-LR = 2(\text{log } \mathcal{L}_u - \text{log } \mathcal{L}_r)
+LR = 2(\text{log } \mathcal{L}_u - \text{log } \mathcal{L}_r) \overset{a}{\sim} \chi^2_q, \qquad q = \text{number of restrictions}
 \]</span></p>
-<p>We compare the likelihood of the <span class="col2"><strong>unrestricted</strong></span> (<span class="math inline">\(\mathcal{L}_u\)</span>) and <span class="col2"><strong>restricted</strong></span> (<span class="math inline">\(\mathcal{L}_r\)</span>) models, where the models are required to be nested (the complex model nests the simpler one).</p>
+<p>We compare the likelihood of the <span class="col2"><strong>unrestricted</strong></span> (<span class="math inline">\(\mathcal{L}_u\)</span>) and <span class="col2"><strong>restricted</strong></span> (<span class="math inline">\(\mathcal{L}_r\)</span>) models, where the models are required to be nested (the restricted model is the unrestricted model with some parameters fixed).</p>
 <p><span class="col1"><strong>Likelihood</strong></span>: The likelihood function is the joint probability of the observed data, viewed as a function of the parameters.</p>
 </section>
 <section id="comparing-models" class="slide level2">
@@ -1338,7 +1339,7 @@ LR = 2(\text{log } \mathcal{L}_u - \text{log } \mathcal{L}_r)
 <p>We can compare model specifications using</p>
 <ul>
 <li><span class="math inline">\(R^2\)</span>, the proportion of <span class="col2"><strong>explained variance</strong></span>, for non-linear models there are various pseudo <span class="math inline">\(R^2\)</span> measures,</li>
-<li>the <span class="col2"><strong>likelihood</strong></span>, <span class="math inline">\(\mathcal{L}\)</span>, of a given model,</li>
+<li>the <span class="col2"><strong>log-likelihood</strong></span>, <span class="math inline">\(\log \mathcal{L}\)</span>, of a given model (only for models fitted on the same observations),</li>
 <li><span class="col2"><strong>information criteria</strong></span> (IC), which rewards model fit but penalizes model complexity</li>
 </ul>
 <p>Many measures of model fit always increase with complexity — IC prefer <span class="col1"><strong>parsimony</strong></span>.</p>
@@ -1356,11 +1357,11 @@ LR = 2(\text{log } \mathcal{L}_u - \text{log } \mathcal{L}_r)
 <li><p><span class="col2"><strong>Poisson model</strong></span> for count variables,<br>
 e.g. <span class="math inline">\(Y \in \{0,1,2,\ldots\}\)</span> for votes</p></li>
 <li><p><span class="col2"><strong>Tobit model</strong></span> for censored variables,<br>
-e.g. <span class="math inline">\(Y &gt; 0\)</span> for forest loss</p></li>
+e.g. <span class="math inline">\(Y \geq 0\)</span> (many zeros) for forest loss</p></li>
 <li><p><span class="col2"><strong>Heckit model</strong></span> for non-random samples,<br>
 which uses the Heckman correction by modeling the sampling probability</p></li>
 <li><p><span class="col2"><strong>Multinomial probit/logit model</strong></span> for categorical variables,<br>
-e.g. <span class="math inline">\(Y \in \{\text{agree}, \text{disagree}, \text{unsure}\}\)</span></p></li>
+e.g. <span class="math inline">\(Y \in \{\text{car}, \text{bus}, \text{bike}\}\)</span> for means of transport</p></li>
 </ul>
 </section></section>
 <section>
@@ -1377,7 +1378,7 @@ e.g. <span class="math inline">\(Y \in \{\text{agree}, \text{disagree}, \text{u
 </section>
 <section id="count-data-1" class="slide level2">
 <h2>Count Data</h2>
-<p>Count data take <span class="col2"><strong>non-negative integer values</strong></span> <span class="math inline">\((0,1,2,\ldots)\)</span> and often include a substantial number of zero outcomes (“zero-inflated”).</p>
+<p>Count data take <span class="col2"><strong>non-negative integer values</strong></span> <span class="math inline">\((0,1,2,\ldots)\)</span> and often include a substantial number of zero outcomes (if there are more zeros than a Poisson model predicts, the data are called “zero-inflated”).</p>
 <p>To build a model for this kind of data, we could:</p>
 <ul>
 <li>think of a <span class="col1"><strong>latent normal variable</strong></span> behind <span class="math inline">\(Y\)</span>, or<br>
@@ -1432,9 +1433,9 @@ e.g. <span class="math inline">\(Y \in \{\text{agree}, \text{disagree}, \text{u
 \boldsymbol{y} = G(\boldsymbol{X}, \boldsymbol{\beta}) + \boldsymbol{u}
 \]</span></p>
 <ul>
-<li><p>If we apply the OLS method, we should minimise ( ’ ).</p></li>
-<li><p>This will be problematic because we need to consider ( K ) (( ^K )) partial derivatives, and there is no closed-form solution.</p></li>
-<li><p>Non-linear least squares estimation is a conceptually straightforward approach. First, we approximate with a linear model, and then refine the estimates iteratively. However, estimates are generally not unique and inefficient — <span class="col1"><strong>OLS is not BLUE</strong></span>.</p></li>
+<li><p>If we apply the least squares idea, we should minimise <span class="math inline">\(\boldsymbol{u}&#39;\boldsymbol{u} = (\boldsymbol{y} - G(\boldsymbol{X}, \boldsymbol{\beta}))&#39;(\boldsymbol{y} - G(\boldsymbol{X}, \boldsymbol{\beta}))\)</span>.</p></li>
+<li><p>This will be problematic because we need to consider <span class="math inline">\(K\)</span> (<span class="math inline">\(\boldsymbol{\beta} \in \mathbb{R}^K\)</span>) partial derivatives that are non-linear in <span class="math inline">\(\boldsymbol{\beta}\)</span>, and there is no closed-form solution.</p></li>
+<li><p>Non-linear least squares estimation is a conceptually straightforward approach. First, we approximate with a linear model, and then refine the estimates iteratively. However, estimates are generally not unique and inefficient — the model is not linear in <span class="math inline">\(\boldsymbol{\beta}\)</span>, so <span class="col1"><strong>the Gauss–Markov theorem (BLUE) does not apply</strong></span>.</p></li>
 </ul>
 </section></section>
 <section>
@@ -1456,11 +1457,11 @@ e.g. <span class="math inline">\(Y \in \{\text{agree}, \text{disagree}, \text{u
 <li><p>It maximizes a likelihood function, <span class="col1"><strong>the joint probability distribution of the data</strong></span> as a function of the parameters:</p></li>
 </ul>
 <p><span class="math display">\[
-\mathcal{L}(\boldsymbol{\beta}) = \prod_{i=1}^{N} \mathbb{P}\!\left( \boldsymbol{y} \mid \boldsymbol{X} , \boldsymbol{\beta} \right)
+\mathcal{L}(\boldsymbol{\beta}) = \prod_{i=1}^{N} \mathbb{P}\!\left( y_i \mid \boldsymbol{x}_i , \boldsymbol{\beta} \right)
 \]</span></p>
 <ul>
 <li><p>Intuitively, we set <span class="math inline">\(\boldsymbol{\beta}_{ML}\)</span> such that the observed data is <span class="col2"><strong>most probable</strong></span> within our model</p></li>
-<li><p>The resulting estimator is <span class="col4"><strong>consistent, asymptotically normal, and asymptotically efficient</strong></span> in most cases</p></li>
+<li><p>The resulting estimator is <span class="col4"><strong>consistent, asymptotically normal, and asymptotically efficient</strong></span> under regularity conditions and a correctly specified model</p></li>
 <li><p>The likelihood <span class="math inline">\(\mathcal{L}(\theta \mid X)\)</span> itself is not a probability - <span class="math inline">\(\theta\)</span> can vary, not <span class="math inline">\(X\)</span></p></li>
 </ul>
 </section>
@@ -1468,17 +1469,17 @@ e.g. <span class="math inline">\(Y \in \{\text{agree}, \text{disagree}, \text{u
 <h2>Maximum Likelihood Estimation (2)</h2>
 <ul>
 <li><p>To make the computation easier we usually work with <span class="col1"><strong>log-likelihood</strong></span> <span class="math display">\[
-\ell(\boldsymbol{\beta}) = \log \mathcal{L}(\boldsymbol{\beta}) = \sum_{i=1}^{N} \log \mathbb{P}\!\left( \boldsymbol{y} \mid \boldsymbol{X} , \boldsymbol{\beta} \right)
+\ell(\boldsymbol{\beta}) = \log \mathcal{L}(\boldsymbol{\beta}) = \sum_{i=1}^{N} \log \mathbb{P}\!\left( y_i \mid \boldsymbol{x}_i , \boldsymbol{\beta} \right)
 \]</span></p></li>
 <li><p><span class="math inline">\(\boldsymbol{\beta}_{ML}\)</span> is then the estimate that maximises the <span class="col1"><strong>log-likelihood function</strong></span></p></li>
-<li><p>The equation <span class="math inline">\(\frac{\partial\ell(\boldsymbol{\beta})}{\partial\beta}=0\)</span> generally has no closed form solution, and iterative optimization algorithms are used such as <span class="col2"><strong>Gradient Descent</strong></span> and <span class="col2"><strong>Newton’s method</strong></span></p></li>
+<li><p>The equation <span class="math inline">\(\frac{\partial\ell(\boldsymbol{\beta})}{\partial\beta}=0\)</span> generally has no closed form solution, and iterative optimization algorithms are used such as <span class="col2"><strong>Gradient Ascent</strong></span> (or Gradient Descent on <span class="math inline">\(-\ell\)</span>) and <span class="col2"><strong>Newton’s method</strong></span></p></li>
 </ul>
 </section>
 <section id="maximum-likelihood-for-binary-outcomes" class="slide level2">
 <h2>Maximum Likelihood for binary outcomes</h2>
 <ul>
 <li><p>A <span class="col1"><strong>distributional assumption</strong></span> lies at the center of Maximum Likelihood estimation.</p></li>
-<li><p>For <span class="col2"><strong>binary outcomes</strong></span>, where <span class="math inline">\(Y \in (0,1)\)</span>, we can use the <span class="col1"><strong>Bernoulli distribution</strong></span> with proability mass function:</p></li>
+<li><p>For <span class="col2"><strong>binary outcomes</strong></span>, where <span class="math inline">\(Y \in \{0,1\}\)</span>, we can use the <span class="col1"><strong>Bernoulli distribution</strong></span> with probability mass function:</p></li>
 </ul>
 <p><span class="math display">\[
 f(y_i \mid p) = p^{y_i}(1-p)^{1-y_i}
@@ -1487,7 +1488,7 @@ f(y_i \mid p) = p^{y_i}(1-p)^{1-y_i}
 <li>Given the independence of observations, the <span class="col2"><strong>joint probability</strong></span> is</li>
 </ul>
 <p><span class="math display">\[
-f(y_1, y_2, ..., y_n \mid p) = \prod_{i=1}^{N} p^{y_i}(1-p)^{1-y_i}
+f(y_1, y_2, \ldots, y_N \mid p) = \prod_{i=1}^{N} p^{y_i}(1-p)^{1-y_i}
 \]</span></p>
 </section>
 <section id="maximum-likelihood-for-binary-outcomes-2" class="slide level2">
@@ -1545,10 +1546,10 @@ p_{ML}
 </section>
 <section id="maximum-likelihood-for-logit-models" class="slide level2">
 <h2>Maximum Likelihood for logit models</h2>
-<p>With logit models, we have a Bernoulli outcome <span class="math inline">\(Y\)</span>, and model the probability <span class="math inline">\(p\)</span> using the logistic function. We have the following PMF:</p>
+<p>With logit models, we have a Bernoulli outcome <span class="math inline">\(Y\)</span>, and model the probability <span class="math inline">\(p_i = \Lambda(x_i\beta)\)</span> using the logistic function. We have the following PMF:</p>
 <p><span class="math display">\[
 \begin{aligned}
-\mathbb{P}(Y = y_i \mid x_i) &amp;= p^{y_i} (1 - p)^{1 - y_i}\\
+\mathbb{P}(Y = y_i \mid x_i) &amp;= p_i^{y_i} (1 - p_i)^{1 - y_i}\\
 &amp;= \left( \frac{e^{x_i \beta}}{1 + e^{x_i \beta}} \right)^{y_i}
 \left( 1 - \frac{e^{x_i \beta}}{1 + e^{x_i \beta}} \right)^{1 - y_i}
 \end{aligned}
@@ -1570,7 +1571,7 @@ p_{ML}
 =
 \frac{
 \exp\!\left( x_i \beta \right)^{y_i}
-\exp^{- \exp\!\left( x_i \beta \right)}
+\exp\!\left( - \exp\!\left( x_i \beta \right) \right)
 }{
 y_i!
 }.
@@ -1584,8 +1585,11 @@ y_i!
 y_i x_i \beta
 -
 \exp\!\left( x_i \beta \right)
+-
+\log(y_i!)
 \right].
 \]</span></p>
+<p>The term <span class="math inline">\(\log(y_i!)\)</span> does not depend on <span class="math inline">\(\beta\)</span>, so it does not affect <span class="math inline">\(\beta_{ML}\)</span> (but it does affect the value of <span class="math inline">\(\ell\)</span>, and therefore AIC/BIC).</p>
 </section></section>
 <section>
 <section id="linear-model-and-maximum-likelihood" class="title-slide slide level1 center">
@@ -1607,17 +1611,17 @@ y_i x_i \beta
 <p><span class="math display">\[
 \boldsymbol{y} = \boldsymbol{X\beta} + \boldsymbol{u},
 \qquad
-u \sim \mathcal{N}(0, \sigma^2).
+\boldsymbol{u} \sim \mathcal{N}(\boldsymbol{0}, \sigma^2 \boldsymbol{I}).
 \]</span></p>
 <ul>
-<li><p>This implies that <span class="math inline">\(y \sim \mathcal{N}(X\beta, \sigma^2)\)</span></p></li>
+<li><p>This implies that <span class="math inline">\(\boldsymbol{y} \sim \mathcal{N}(\boldsymbol{X\beta}, \sigma^2 \boldsymbol{I})\)</span></p></li>
 <li><p>So far, we have used <span class="col1"><strong>ordinary least squares</strong></span> to estimate the parameters — now we can also use <span class="col1"><strong>maximum likelihood estimation</strong></span>.</p></li>
 <li><p>The Normal distribution, denoted by <span class="math inline">\(\mathcal{N}(\mu, \sigma^2)\)</span>, has the probability density function</p></li>
 </ul>
 <p><span class="math display">\[
 f(x \mid \mu, \sigma^2)
 =
-\frac{1}{\sqrt{2\sigma^2 \pi}}
+\frac{1}{\sqrt{2\pi\sigma^2}}
 \exp\!\left(
 - \frac{(x - \mu)^2}{2\sigma^2}
 \right)
@@ -1651,7 +1655,7 @@ f(x \mid \mu, \sigma^2)
 <p><span class="math display">\[
 \ell(\beta, \sigma^2)
 =
-\frac{N}{2} \log(2\pi)
+- \frac{N}{2} \log(2\pi)
 - N \log \sigma
 - \frac{1}{2\sigma^2}
 (y - X\beta)&#39;(y - X\beta).
@@ -1660,14 +1664,16 @@ f(x \mid \mu, \sigma^2)
 <p><span class="math display">\[
 \frac{\partial \ell(\beta, \sigma^2)}{\partial \beta}
 =
--2\sigma^{-2}
+-\frac{1}{2\sigma^2}
 \left(
 -2X&#39;y + 2X&#39;X\beta
-\right).
+\right)
+=
+\frac{1}{\sigma^2} X&#39;(y - X\beta).
 \]</span></p>
 <ul>
 <li>We obtain <span class="math inline">\(\beta_{ML}\)</span> from <span class="math inline">\(\frac{\partial \ell(\beta, \sigma^2)}{\partial \beta} = 0\)</span></li>
-<li>And check whether <span class="math inline">\(\ell(\beta, \sigma^2)\)</span>is maximal by checking the second derivative.</li>
+<li>And check whether <span class="math inline">\(\ell(\beta, \sigma^2)\)</span> is maximal by checking the second derivative.</li>
 </ul>
 <p>For the linear model with Normal errors, the <span class="col1"><strong>OLS and ML estimates of <span class="math inline">\(\beta\)</span> coincide</strong></span>.</p>
 </section></section>
@@ -1816,8 +1822,8 @@ f(x \mid \mu, \sigma^2)
 <section id="exercises-1" class="slide level2">
 <h2>Exercises</h2>
 <ul>
-<li><p>Derive the log-likelihood for the logit model (result slide 11)</p></li>
-<li><p>Derive the log-likelihood for the poisson model (result slide 12)</p></li>
+<li><p>Derive the log-likelihood for the logit model (result slide 35)</p></li>
+<li><p>Derive the log-likelihood for the poisson model (result slide 36)</p></li>
 </ul>
 </section>
 <section id="references" class="slide level2 smaller scrollable">
